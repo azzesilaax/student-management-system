@@ -1,134 +1,103 @@
 # Student Management System
 
-A small Python object-oriented programming project based on a self-designed UML class diagram.
+## Project Overview
 
-## Features
-- Create students, instructors, and courses.
-- Assign courses to instructors.
-- Enroll students in courses.
-- Prevent duplicate enrollment.
-- Enforce course capacity.
-- Cancel an enrollment.
-- Check available seats.
+A Python-based Student Management System developed using Object-Oriented Programming (OOP), Unit Testing, and REST API principles.
 
-## UML Class Diagram
+## Assignment 1 – Mapping Design to Code
 
-```mermaid
-classDiagram
-    class Student {
-        +int student_id
-        +str name
-        +str email
-        +list enrollments
-        +enroll(course)
-        +get_courses()
-    }
+The student class diagram was implemented in Python using the following classes:
 
-    class Instructor {
-        +int instructor_id
-        +str name
-        +str email
-        +list courses
-        +assign_course(course)
-    }
+- Student
+- Instructor
+- Course
+- Enrollment
 
-    class Course {
-        +str course_id
-        +str title
-        +int capacity
-        +Instructor instructor
-        +list enrollments
-        +add_enrollment(enrollment)
-        +get_students()
-        +available_seats()
-    }
+The system supports student management, course enrollment, and course capacity management.
 
-    class Enrollment {
-        +Student student
-        +Course course
-        +str status
-        +cancel()
-    }
+## Assignment 2 – Test Case Development
 
-    Student "1" --> "0..*" Enrollment : has
-    Course "1" --> "0..*" Enrollment : contains
-    Instructor "1" --> "0..*" Course : teaches
-```
+Unit tests were developed using Python's unittest framework to verify the functionality of the Student class.
 
-## Project structure
+The test cases include:
 
-```text
-student_management_system/
-├── student_management/
-│   ├── __init__.py
-│   └── models.py
-├── tests/
-│   └── test_models.py
-├── main.py
-├── README.md
-└── requirements.txt
-```
+- Student creation
+- Course enrollment
+- Retrieving enrolled courses
+- Duplicate enrollment prevention
+- Course capacity validation
 
-## Requirements
-- Python 3.10 or newer
-- Flask (for the API; install using requirements.txt)
+Test case documentation and previous test results are available in TEST_CASES.md and TEST_RESULTS.txt.
 
-## Run the project
+## Assignment 3 – REST API Development
 
-From the project folder:
+A simple REST API was developed using Flask to manage student information through HTTP methods.
 
-```bash
-python main.py
-```
+### API Endpoints
 
-## Run tests
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-## Student implementation class — testing assignment
-
-See [TEST_CASES.md](TEST_CASES.md) for five documented test cases and [TEST_RESULTS.txt](TEST_RESULTS.txt) for execution results. The new tests are in `tests/test_student.py`.
-
-Run the student-specific tests:
-
-```bash
-python -m unittest discover -s tests -p test_student.py -v
-```
-
-## Student HTTP API assignment
-
-The API uses the existing Student dataclass from `student_management/models.py`.
-Records are stored in memory and reset when the server restarts. No database or authentication is included; this is a local educational API.
-
-```powershell
-py -3.13 -m pip install -r requirements.txt
-py -3.13 api.py
-```
-
-Base URL: `http://127.0.0.1:5000`
-
-| Method | Endpoint | Success status |
+| HTTP Method | Endpoint | Description |
 |---|---|---|
-| GET | /students | 200 |
-| GET | /students/101 | 200 |
-| POST | /students | 201 |
-| PUT | /students/101 | 200 |
-| DELETE | /students/101 | 204 |
+| GET | /students | Retrieve all students |
+| GET | /students/101 | Retrieve a specific student |
+| POST | /students | Create a new student |
+| PUT | /students/101 | Update student information |
+| DELETE | /students/101 | Delete a student |
 
-POST example: `{"student_id":101,"name":"Ali","email":"ali@example.com"}`.
-PUT example: `{"name":"Ayse","email":"ayse@example.com"}`.
-Invalid input returns 400, missing students 404, and duplicate IDs 409.
+The API uses JSON for data exchange. Student records are stored in memory during server execution.
 
-In a second PowerShell terminal, run these requests in order:
+## Technologies Used
 
-```powershell
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/students -ContentType 'application/json' -Body '{"student_id":101,"name":"Ali","email":"ali@example.com"}'
-Invoke-RestMethod -Method Get -Uri http://127.0.0.1:5000/students
-Invoke-RestMethod -Method Put -Uri http://127.0.0.1:5000/students/101 -ContentType 'application/json' -Body '{"name":"Ayse","email":"ayse@example.com"}'
-Invoke-RestMethod -Method Delete -Uri http://127.0.0.1:5000/students/101
-```
+- Python 3.13
+- Object-Oriented Programming
+- Flask
+- REST API
+- HTTP Methods
+- JSON
+- unittest
+- GitHub
 
-Run API tests: `py -3.13 -m unittest discover -s tests -p test_api.py -v`.
-The seven API tests cover CRUD, duplicate IDs, invalid input and missing records.
+## Installation
+
+Install the required dependencies:
+
+    py -3.13 -m pip install -r requirements.txt
+
+## Running the API
+
+Start the Flask server:
+
+    py -3.13 api.py
+
+Access the API at:
+
+http://127.0.0.1:5000/students
+
+## Running Tests
+
+Run all unit and API tests:
+
+    py -3.13 -m unittest discover -s tests -v
+
+The project includes 16 planned automated tests covering model functionality, student operations, and API endpoints.
+
+## Project Structure
+
+    student-management-system/
+    ├── student_management/
+    │   ├── __init__.py
+    │   └── models.py
+    ├── tests/
+    │   ├── test_models.py
+    │   ├── test_student.py
+    │   └── test_api.py
+    ├── api.py
+    ├── main.py
+    ├── requirements.txt
+    ├── TEST_CASES.md
+    ├── TEST_RESULTS.txt
+    ├── .gitignore
+    └── README.md
+
+## Conclusion
+
+This project demonstrates the development of a software system from class diagram implementation to unit testing and REST API integration.
