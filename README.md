@@ -101,3 +101,27 @@ The project includes 16 planned automated tests covering model functionality, st
 ## Conclusion
 
 This project demonstrates the development of a software system from class diagram implementation to unit testing and REST API integration.
+
+## Assignment 4 – GUI Development
+
+A graphical user interface (GUI) was developed using Python Tkinter for the Student class.
+
+### GUI Features
+
+- Add Student: Add a new student.
+- Update Student: Update existing student information.
+- Delete Student: Remove a student.
+- Clear Fields: Clear all input fields.
+- Student List: Display registered students.
+
+### Running the GUI
+
+Run the following command:
+
+```bash
+py -3.13 gui.py
+```
+
+The GUI allows users to manage student information through a simple graphical interface.
+
+**Note:** Student records are stored in memory and are not permanently saved after the application is closed.
